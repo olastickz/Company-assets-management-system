@@ -1,9 +1,13 @@
+import logging
 import uuid
 
 from django.db import models
 from django.utils import timezone
 from django.contrib.auth.models import User
 from django.core.validators import FileExtensionValidator
+
+
+logger = logging.getLogger(__name__)
 
 
 class CompanyAsset(models.Model):
@@ -1052,6 +1056,21 @@ class CompanyDocument(models.Model):
         null=True,
         help_text='Optional uploaded document file'
     )
+
+    @property
+    def document_file_url(self):
+        """Return the file URL without letting storage errors break the page."""
+        if not self.document_file:
+            return None
+        try:
+            return self.document_file.url
+        except Exception:
+            logger.exception(
+                'Unable to create a URL for document file %s (document %s).',
+                self.document_file.name,
+                self.pk,
+            )
+            return None
 
     @property
     def responsible_display(self):

@@ -472,7 +472,7 @@ def serialize_document(document):
         'renewal_date': document.renewal_date,
         'document_number': document.document_number,
         'related_asset': document.asset_display,
-        'document_file': document.document_file.url if document.document_file else None,
+        'document_file': document.document_file_url,
     }
 
 

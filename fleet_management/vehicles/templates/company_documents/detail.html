@@ -200,7 +200,11 @@
             <div class="info-box">
                 <strong>File available</strong>
                 <p style="margin: 0 0 10px;">{{ document.document_file.name|cut:'company_documents/' }}</p>
-                <a href="{{ document.document_file.url }}" target="_blank" rel="noopener" class="button primary" style="display: inline-flex;">Open document</a>
+                {% if document.document_file_url %}
+                <a href="{{ document.document_file_url }}" target="_blank" rel="noopener" class="button primary" style="display: inline-flex;">Open document</a>
+                {% else %}
+                <p class="muted-text" style="margin: 0;">The file is currently unavailable. Please contact an administrator.</p>
+                {% endif %}
             </div>
         </div>
         {% endif %}
