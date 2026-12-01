@@ -30,8 +30,8 @@ def generate_temporary_password():
     return ''.join(characters)
 
 
-def send_staff_temporary_password(user, password, request, status_url=None):
-    login_url = request.build_absolute_uri(reverse('login'))
+def send_staff_temporary_password(user, password, status_url=None):
+    login_url = settings.STAFF_LOGIN_URL
     body = (
         f'Hello {user.first_name},\n\n'
         'Your Telnet staff account has been approved.\n'
@@ -127,7 +127,7 @@ def provision_staff_account(staff, password=None, request=None):
 
         staff.user = user
         staff.save(update_fields=['user', 'email', 'is_active'])
-        send_staff_temporary_password(user, password, request)
+        send_staff_temporary_password(user, password)
 
     return staff
 
@@ -155,7 +155,7 @@ def send_application_notification(application, request):
         )
     elif application.status == 'approved' and application.account_id:
         password = generate_temporary_password()
-        return send_staff_temporary_password(application.account, password, request, status_url)
+        return send_staff_temporary_password(application.account, password, status_url)
     else:
         raise ValueError('This application is not in an emailable state.')
 

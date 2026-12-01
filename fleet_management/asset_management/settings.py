@@ -234,6 +234,10 @@ USE_TZ = True
 # ========================
 LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/'
+STAFF_LOGIN_URL = os.getenv(
+    'STAFF_LOGIN_URL',
+    'https://asset-mgt.telnetng.com/login',
+)
 
 # ========================
 # Static files

@@ -105,7 +105,7 @@ class AdminUsersView(APIView):
                 user = serializer.save()
                 if user.role.role == 'staff':
                     send_staff_temporary_password(
-                        user, generate_temporary_password(), request
+                        user, generate_temporary_password()
                     )
                 user.refresh_from_db()
         except Exception:
@@ -144,7 +144,7 @@ class AdminUserDetailView(APIView):
                     user = serializer.save()
                     if assigning_staff_role:
                         send_staff_temporary_password(
-                            user, generate_temporary_password(), request
+                            user, generate_temporary_password()
                         )
                     if requested_active_state is False:
                         user.is_active = False

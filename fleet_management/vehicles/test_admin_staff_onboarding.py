@@ -7,7 +7,12 @@ from rest_framework.test import APIClient
 from .models import StaffApplication, StaffMember, UserRole
 
 
-@override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend', DEFAULT_FROM_EMAIL='noreply@example.test', SECURE_SSL_REDIRECT=False)
+@override_settings(
+    EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend',
+    DEFAULT_FROM_EMAIL='noreply@example.test',
+    SECURE_SSL_REDIRECT=False,
+    STAFF_LOGIN_URL='https://asset-mgt.telnetng.com/login',
+)
 class AdminStaffOnboardingTests(TestCase):
     def setUp(self):
         self.admin = User.objects.create_superuser(
@@ -54,6 +59,7 @@ class AdminStaffOnboardingTests(TestCase):
         temporary_password = email_body.split('Temporary password: ', 1)[1].splitlines()[0]
         self.assertTrue(user.check_password(temporary_password))
         self.assertIn('Username (staff ID): ADMIN-STAFF-001', email_body)
+        self.assertIn('Sign in here: https://asset-mgt.telnetng.com/login', email_body)
         self.assertIn('change your password immediately', email_body)
         user.refresh_from_db()
 
@@ -119,6 +125,7 @@ class AdminStaffOnboardingTests(TestCase):
         temporary_password = email_body.split('Temporary password: ', 1)[1].splitlines()[0]
         self.assertTrue(user.check_password(temporary_password))
         self.assertIn('ADMIN-FORM-001', email_body)
+        self.assertIn('Sign in here: https://asset-mgt.telnetng.com/login', email_body)
 
     def test_staff_can_change_password_after_authenticating(self):
         user = User.objects.create_user(
